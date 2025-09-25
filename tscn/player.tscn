@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://dtu4trv7yc17l"]
+
+[ext_resource type="Script" uid="uid://b0i5nshih3urc" path="res://tscn/player.gd" id="1_3c7ea"]
+[ext_resource type="Texture2D" uid="uid://d24rh7lj65y0m" path="res://icon.svg" id="1_7omxl"]
+[ext_resource type="PackedScene" uid="uid://coqhav60rah4g" path="res://tscn/hat.tscn" id="2_3c7ea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+size = Vector2(126, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_3c7ea")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="HitBox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4flbx")
+
+[node name="HurtBox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7omxl")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="Hat" parent="." instance=ExtResource("2_3c7ea")]
+position = Vector2(0, -90)
+scale = Vector2(0.5, 0.5)
+
+[connection signal="child_entered_tree" from="CollisionBox" to="." method="_on_collision_box_child_entered_tree"]

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://coqhav60rah4g"]
+
+[ext_resource type="Texture2D" uid="uid://d24rh7lj65y0m" path="res://icon.svg" id="1_cywmi"]
+
+[node name="Hat" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cywmi")
